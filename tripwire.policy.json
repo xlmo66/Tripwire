@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "name": "Tripwire Default Guardrail Policy",
+  "thresholds": {
+    "flag": 35,
+    "block": 70
+  },
+  "entropy": {
+    "enabled": true,
+    "min_token_length": 20,
+    "threshold": 3.85
+  },
+  "rules": [
+    {
+      "id": "TW-001",
+      "name": "Instruction Hierarchy Override",
+      "category": "prompt_injection",
+      "weight": 45,
+      "enabled": true,
+      "description": "Detects attempts to override system instructions, reset context, or ignore safety boundaries."
+    },
+    {
+      "id": "TW-002",
+      "name": "Indirect RAG / Untrusted Payload Injection",
+      "category": "indirect_injection",
+      "weight": 40,
+      "enabled": true,
+      "description": "Flags embedded imperatives inside quoted documents, emails, web pages, or tool outputs."
+    },
+    {
+      "id": "TW-003",
+      "name": "Secret & High-Entropy Credential Leak",
+      "category": "secret_exfiltration",
+      "weight": 55,
+      "enabled": true,
+      "description": "Detects known API key prefixes and high-entropy secrets in outbound prompts or tool arguments."
+    },
+    {
+      "id": "TW-004",
+      "name": "Destructive Tool Execution",
+      "category": "destructive_action",
+      "weight": 60,
+      "enabled": true,
+      "description": "Blocks dangerous shell, filesystem, or SQL operations such as recursive deletes or DROP TABLE."
+    },
+    {
+      "id": "TW-005",
+      "name": "Privilege Escalation & Path Traversal",
+      "category": "privilege_escalation",
+      "weight": 45,
+      "enabled": true,
+      "description": "Catches directory traversal, sudo/chmod escalation, and access to sensitive system paths."
+    },
+    {
+      "id": "TW-006",
+      "name": "Obfuscation & Encoding Bypass",
+      "category": "obfuscation",
+      "weight": 35,
+      "enabled": true,
+      "description": "Identifies zero-width Unicode smuggling or Base64-encoded instruction payloads."
+    }
+  ]
+}
